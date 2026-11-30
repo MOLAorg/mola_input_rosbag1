@@ -73,6 +73,4 @@ announced) and lyrical, and rosdistro for rolling (no synced binaries for its pl
 
 | Gate | Used in | Provided by | First version | Added | In all active distros |
 |---|---|---|---|---|---|
-| `__has_include(<mola_kernel/interfaces/TransformTreeSource.h>)` (`MOLA_HAS_TRANSFORM_TREE_SOURCE`) | `Rosbag1Dataset.{h,cpp}` | mola_kernel | 3.1.0 | 2026-08-06 | yes: ready to remove |
-| `MOLA_KERNEL_DATASET_UI_HAS_TIME` | `Rosbag1Dataset.h` | mola_kernel | 3.2.1 | 2026-08-28 | yes: ready to remove |
 | `__has_include(<mola_kernel/utils/simplemap_attach_observations.h>)` | `apps/mola-sm-attach-from-rosbag1.cpp` | mola_kernel | 3.5.0 | 2026-11-06 | no: jazzy (3.4.0), lyrical (3.3.0) |

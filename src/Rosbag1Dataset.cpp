@@ -1154,7 +1154,6 @@ mrpt::obs::CSensoryFrame::Ptr Rosbag1Dataset::datasetGetObservations(size_t time
   return read_ahead_.at(timestep)->obs;
 }
 
-#if defined(MOLA_HAS_TRANSFORM_TREE_SOURCE)
 std::optional<mola::TransformTree> Rosbag1Dataset::transform_tree(
     const std::string& root, const std::optional<mrpt::Clock::time_point>& timestamp) const
 {
@@ -1248,7 +1247,6 @@ std::optional<mola::TransformTree> Rosbag1Dataset::transform_tree(
 
   return tree;
 }
-#endif
 
 namespace
 {
