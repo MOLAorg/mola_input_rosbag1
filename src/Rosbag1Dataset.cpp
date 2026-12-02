@@ -1083,7 +1083,17 @@ void Rosbag1Dataset::doReadAhead(const std::optional<size_t>& requestedIndex, bo
 
   for (size_t idx = startIdx; idx <= endIdx; idx++)
   {
-    unload_queue_.push_back(idx);  // mark as recently accessed
+    // Entries further behind the requested one than the read-ahead length
+    // would be unloaded before anyone could ask for them (the reader cannot
+    // go back): fast-forward over them instead of converting and keeping
+    // them all, which made a jump (e.g. a skip of the first N entries) cost
+    // time and memory in proportion to its length.
+    const bool behind = requestedIndex.has_value() && idx + read_ahead_length_ < *requestedIndex;
+
+    if (!behind)
+    {
+      unload_queue_.push_back(idx);  // mark as recently accessed
+    }
 
     if (read_ahead_.at(idx).has_value())
     {
@@ -1100,7 +1110,7 @@ void Rosbag1Dataset::doReadAhead(const std::optional<size_t>& requestedIndex, bo
     const rosbag::MessageInstance rosmsg = *bag_reader_->iter;
     ++bag_reader_->iter;
 
-    if (skipBufferAhead && idx != endIdx)
+    if ((skipBufferAhead && idx != endIdx) || behind)
     {
       // Still process tf messages even when fast-forwarding so the transform
       // buffer stays populated regardless of skip distance:
