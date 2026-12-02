@@ -3,8 +3,8 @@ Changelog for package mola_input_rosbag1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
-Forthcoming
------------
+0.6.1 (2026-12-02)
+------------------
 * Read LZ4 chunks written by other bag writers (e.g. Python rosbags), which previously failed to decompress.
 * Faster random access: entries far behind a requested one are skipped without converting them.
 * Remove the TransformTreeSource and DATASET_UI_HAS_TIME compatibility gates, now always enabled.
