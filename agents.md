@@ -14,7 +14,7 @@ message types and parameters. Docs: https://docs.mola-slam.org/latest/
 |---|---|
 | `include/mola_input_rosbag1/`, `src/` | the module |
 | `apps/` | `rosbag1-info` (bag summary) and `mola-sm-attach-from-rosbag1` (adds bag observations, e.g. images, to simplemap keyframes) |
-| `ros1/` | vendored ROS 1 bag reader, message definitions and `console_bridge`: upstream code, do not reformat |
+| `ros1/` | vendored ROS 1 bag reader, message definitions and `console_bridge`: upstream code, do not reformat; one local change: `roslz4_buffToBuffDecompress()` falls back to liblz4's frame decoder for LZ4 frames of other bag writers |
 | `mrpt_ros_bridge/` | git submodule (branch `ros1-mola-vendored`): ROS 1 message to MRPT conversions, built as a static library |
 | `mola-cli-launchs/` | `mola-cli` launch files (viewer, ROS 1 to ROS 2 bridge, dataset examples) |
 
