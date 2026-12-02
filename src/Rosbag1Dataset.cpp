@@ -254,6 +254,9 @@ std::optional<std::string> findCameraInfoTopic(
   }
   return std::nullopt;
 }
+
+/** How many recently read entries stay loaded (autoUnloadOldEntries()). */
+size_t keptEntries(size_t readAheadLength) { return std::max<size_t>(10, 2 * readAheadLength); }
 }  // namespace
 
 struct Rosbag1Dataset::BagInfo
@@ -1083,12 +1086,13 @@ void Rosbag1Dataset::doReadAhead(const std::optional<size_t>& requestedIndex, bo
 
   for (size_t idx = startIdx; idx <= endIdx; idx++)
   {
-    // Entries further behind the requested one than the read-ahead length
-    // would be unloaded before anyone could ask for them (the reader cannot
-    // go back): fast-forward over them instead of converting and keeping
-    // them all, which made a jump (e.g. a skip of the first N entries) cost
-    // time and memory in proportion to its length.
-    const bool behind = requestedIndex.has_value() && idx + read_ahead_length_ < *requestedIndex;
+    // Entries that autoUnloadOldEntries() would drop at the end of this call
+    // (all but the last keptEntries() read) cannot be asked for anymore (the
+    // reader cannot go back): fast-forward over them instead of converting
+    // and keeping them all, which made a jump (e.g. a skip of the first N
+    // entries) cost time and memory in proportion to its length.
+    const bool behind = requestedIndex.has_value() && !skipBufferAhead &&
+                        idx + keptEntries(read_ahead_length_) <= endIdx;
 
     if (!behind)
     {
@@ -1837,7 +1841,7 @@ Rosbag1Dataset::Obs Rosbag1Dataset::catchExceptions(const std::function<Obs()>& 
 
 void Rosbag1Dataset::autoUnloadOldEntries() const
 {
-  const size_t MAX_UNLOAD_LEN = std::max<size_t>(10, 2 * read_ahead_length_);
+  const size_t MAX_UNLOAD_LEN = keptEntries(read_ahead_length_);
 
   // unload() very old observations.
   while (unload_queue_.size() > MAX_UNLOAD_LEN)
