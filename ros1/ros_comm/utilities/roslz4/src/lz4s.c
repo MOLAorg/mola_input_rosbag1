@@ -36,6 +36,7 @@
 
 #include "xxhash.h"
 
+#include <lz4frame.h>
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
@@ -596,8 +597,8 @@ int roslz4_buffToBuffCompress(char *input, unsigned int input_size,
   }
 }
 
-int roslz4_buffToBuffDecompress(char *input, unsigned int input_size,
-                                char *output, unsigned int *output_size) {
+static int buffToBuffDecompressStream(char *input, unsigned int input_size,
+                                      char *output, unsigned int *output_size) {
   roslz4_stream stream;
   stream.input_next = input;
   stream.input_left = input_size;
@@ -624,4 +625,50 @@ int roslz4_buffToBuffDecompress(char *input, unsigned int input_size,
   } else {
     return ROSLZ4_ERROR; // User did not provide exact buffer
   }
+}
+
+/* Any valid LZ4 frame, with liblz4's own frame decoder. Other bag writers
+   (e.g. Python's lz4.frame defaults) store the content size, link blocks and
+   omit the content checksum: valid frames that the streaming decoder above
+   refuses. */
+static int buffToBuffDecompressFrame(char *input, unsigned int input_size,
+                                     char *output, unsigned int *output_size) {
+  LZ4F_dctx *dctx = NULL;
+  if (LZ4F_isError(LZ4F_createDecompressionContext(&dctx, LZ4F_VERSION))) {
+    return ROSLZ4_MEMORY_ERROR;
+  }
+  size_t in_done = 0;
+  size_t out_done = 0;
+  size_t hint = 1;
+  while (in_done < input_size && hint != 0) {
+    size_t in_size = input_size - in_done;
+    size_t out_size = *output_size - out_done;
+    hint = LZ4F_decompress(dctx, output + out_done, &out_size, input + in_done, &in_size, NULL);
+    if (LZ4F_isError(hint)) {
+      LZ4F_freeDecompressionContext(dctx);
+      return ROSLZ4_DATA_ERROR;
+    }
+    in_done += in_size;
+    out_done += out_size;
+    if (in_size == 0 && out_size == 0) {
+      break; /* no progress: the output buffer is full */
+    }
+  }
+  LZ4F_freeDecompressionContext(dctx);
+  *output_size = (unsigned int)out_done;
+  if (hint != 0 || in_done != input_size) {
+    return ROSLZ4_ERROR; /* truncated frame, or output not exact */
+  }
+  return ROSLZ4_OK;
+}
+
+int roslz4_buffToBuffDecompress(char *input, unsigned int input_size,
+                                char *output, unsigned int *output_size) {
+  const unsigned int capacity = *output_size;
+  int ret = buffToBuffDecompressStream(input, input_size, output, output_size);
+  if (ret == ROSLZ4_DATA_ERROR) {
+    *output_size = capacity;
+    ret = buffToBuffDecompressFrame(input, input_size, output, output_size);
+  }
+  return ret;
 }
