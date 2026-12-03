@@ -24,11 +24,6 @@ jobs:
             ros_distribution: jazzy
             use_ros_testing: true
 
-          # Kilted Kaiju (May 2025 - Dec 2026)
-          - docker_image: ubuntu:noble
-            ros_distribution: kilted
-            use_ros_testing: true
-
           # Rolling Ridley (No End-Of-Life)
           # allow_failure: MOLA/MRPT dependencies not yet released for this distro.
           - docker_image: ubuntu:resolute
