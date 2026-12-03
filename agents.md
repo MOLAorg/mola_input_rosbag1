@@ -53,8 +53,9 @@ CI: `.github/workflows/build-ros.yml` (colcon build on ROS 2 Docker images) and
 
 `mola_kernel`, MRPT 3 (`mrpt_obs`, `mrpt_maps`; released in rosdistro as
 `mrpt3`, MRPT 2.x is not supported), `tf2`, `tf2_geometry_msgs`,
-`geometry_msgs`, CLI11, and the system libraries of the vendored bag reader
-(Boost, bzip2, lz4).
+`geometry_msgs`, `mrpt_libros_bridge` and `sensor_msgs` (RGB-D cameras: ROS 1
+images are copied into ROS 2 messages for `mrpt::ros2bridge::RgbdAssembler`),
+CLI11, and the system libraries of the vendored bag reader (Boost, bzip2, lz4).
 
 ## ABI and versions
 
@@ -74,3 +75,4 @@ announced) and lyrical, and rosdistro for rolling (no synced binaries for its pl
 | Gate | Used in | Provided by | First version | Added | In all active distros |
 |---|---|---|---|---|---|
 | `__has_include(<mola_kernel/utils/simplemap_attach_observations.h>)` | `apps/mola-sm-attach-from-rosbag1.cpp` | mola_kernel | 3.5.0 | 2026-11-06 | no: jazzy (3.4.0), lyrical (3.3.0) |
+| `__has_include(<mrpt/ros2bridge/rgbd.h>)` (`MOLA_ROS2BRIDGE_HAS_RGBD`) | `src/Rosbag1Dataset.cpp` | mrpt_libros_bridge | 4.3.0 | 2026-12-03 | no: humble (4.2.0), jazzy (4.1.0), lyrical (4.0.0) |

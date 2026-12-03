@@ -221,6 +221,10 @@ class Rosbag1Dataset : public RawDataSourceBase,
 
     /// Constant correction [s] added to this handler's observation timestamps.
     double timeOffset = 0;
+
+    /// Also run while fast-forwarding over entries (e.g. camera_info, which
+    /// later images need).
+    bool alsoWhenSkipping = false;
   };
 
   std::map<std::string, std::vector<TopicHandler>> lookup_;

@@ -847,6 +847,9 @@ void Rosbag1Dataset::initialize_rds(const Yaml& c)
     }
     else if (sensorType == "CObservation3DRangeScan")
     {
+      ASSERTMSG_(
+          !useBagRecordTime,
+          "Sensor '" + sensorLabel + "': use_bag_record_time is not supported for RGB-D cameras.");
       installRgbdCallbacks(sensor, sensorLabel, fixedSensorPose, timeOffset, topic2type);
     }
     else if (sensorType == "CObservationRobotPose")
@@ -1126,10 +1129,21 @@ void Rosbag1Dataset::doReadAhead(const std::optional<size_t>& requestedIndex, bo
 
     if ((skipBufferAhead && idx != endIdx) || behind)
     {
-      // Still process tf messages even when fast-forwarding so the transform
-      // buffer stays populated regardless of skip distance:
+      // Still process tf (and camera_info) messages even when fast-forwarding,
+      // so the transform buffer and camera models stay populated regardless of
+      // skip distance:
       const auto topic = rosmsg.getTopic();
-      if (topic == "/tf" || topic == "/tf_static") to_mrpt(rosmsg);
+      bool       keep  = topic == "/tf" || topic == "/tf_static";
+      if (const auto it = lookup_.find(topic); !keep && it != lookup_.end())
+      {
+        keep = std::any_of(
+            it->second.begin(), it->second.end(),
+            [](const TopicHandler& h) { return h.alsoWhenSkipping; });
+      }
+      if (keep)
+      {
+        to_mrpt(rosmsg);
+      }
       continue;
     }
 
@@ -1859,7 +1873,8 @@ std_msgs::msg::Header toRos2(const std_msgs::Header& h)
   std_msgs::msg::Header o;
   o.stamp.sec     = static_cast<int32_t>(h.stamp.sec);
   o.stamp.nanosec = h.stamp.nsec;
-  o.frame_id      = h.frame_id;
+  // tf2 stores frames without the leading '/' of ROS 1, and rejects it in lookups:
+  o.frame_id = stripLeadingSlash(h.frame_id);
   return o;
 }
 
@@ -2023,7 +2038,7 @@ void Rosbag1Dataset::installRgbdCallbacks(
             return {};
           });
     };
-    lookup_[topic].emplace_back(callback);
+    lookup_[topic].emplace_back(callback).alsoWhenSkipping = true;
   };
 
   installImage(topics.depth, true);
@@ -2042,7 +2057,7 @@ void Rosbag1Dataset::installRgbdCallbacks(
                                              : std::string(", no intensity")));
 #else
   THROW_EXCEPTION_FMT(
-      "Sensor '%s': CObservation3DRangeScan (RGB-D cameras) needs mrpt_libros_bridge >= 4.2.0, "
+      "Sensor '%s': CObservation3DRangeScan (RGB-D cameras) needs mrpt_libros_bridge >= 4.3.0, "
       "but this module was built against an older version or without it.",
       sensorLabel.c_str());
 #endif

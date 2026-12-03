@@ -78,7 +78,7 @@ sensors:
 ```
 
 The observations are built by `mrpt::ros2bridge::RgbdAssembler`, so this needs
-`mrpt_libros_bridge` >= 4.2.0: built against an older version, such a sensor
+`mrpt_libros_bridge` >= 4.3.0: built against an older version, such a sensor
 entry throws an exception.
 
 ## Sensor poses and `/tf`
