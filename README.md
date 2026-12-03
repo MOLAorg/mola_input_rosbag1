@@ -39,6 +39,7 @@ Typical uses:
 | `sensor_msgs/NavSatFix`   | `CObservationGPS`              |
 | `nav_msgs/Odometry`       | `CObservationOdometry` (planar; see note below) |
 | `geometry_msgs/PoseStamped`, `geometry_msgs/PoseWithCovarianceStamped` | `CObservationRobotPose` (full SE(3) + 6x6 covariance) |
+| `sensor_msgs/Image` or `CompressedImage` (depth, intensity) + `CameraInfo` | `CObservation3DRangeScan` (RGB-D cameras, see below) |
 | `tf2_msgs/TFMessage` (`/tf`, `/tf_static`) | transform tree (sensor pose lookup) |
 
 `CObservationOdometry` is a planar type: it holds only `(x, y, yaw)` and a 2D
@@ -66,16 +67,22 @@ RGB-D (or depth-only) camera into `CObservation3DRangeScan` observations, with
 the same keys as in `mola_input_rosbag2`. For example, a TUM RGB-D bag:
 
 ```yaml
+base_link_frame_id: openni_camera       # TUM bags have no base_link in /tf
 sensors:
   - topic: /camera/depth/image          # 16UC1 (mm), 32FC1 (m) or compressedDepth
     type: CObservation3DRangeScan
     sensorLabel: rgbd
     intensity_topic: /camera/rgb/image_color   # optional; raw or compressed
+    max_time_offset: 0.020             # [s] to pair depth and intensity frames (default: 0.010)
     #camera_info_topic: ...            # default: sibling "camera_info" topic
     #intensity_camera_info_topic: ...  # default: sibling "camera_info" topic
-    #max_time_offset: 0.010            # [s] to pair depth and intensity frames
     #max_range: 10.0                   # [m]
 ```
+
+Depth and intensity frames are paired by header stamp. Cameras that do not
+synchronize both streams need a larger `max_time_offset`: in the TUM bags they
+are up to ~18 ms apart, and the default drops a quarter (freiburg1_xyz) to two
+thirds (freiburg1_desk) of the frames.
 
 The observations are built by `mrpt::ros2bridge::RgbdAssembler`, so this needs
 `mrpt_libros_bridge` >= 4.3.0: built against an older version, such a sensor
