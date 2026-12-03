@@ -3,6 +3,13 @@ Changelog for package mola_input_rosbag1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
+0.6.1 (2026-12-02)
+------------------
+* Read LZ4 chunks written by other bag writers (e.g. Python rosbags), which previously failed to decompress.
+* Faster random access: entries far behind a requested one are skipped without converting them.
+* Remove the TransformTreeSource and DATASET_UI_HAS_TIME compatibility gates, now always enabled.
+* Contributors: Jose Luis Blanco-Claraco
+
 0.6.0 (2026-11-15)
 ------------------
 * New CLI mola-sm-attach-from-rosbag1: attach observations (e.g. camera images) from ROS 1 bags to simplemap keyframes.

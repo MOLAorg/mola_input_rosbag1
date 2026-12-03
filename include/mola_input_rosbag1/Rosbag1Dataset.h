@@ -14,12 +14,7 @@
 #include <mola_kernel/interfaces/Dataset_UI.h>
 #include <mola_kernel/interfaces/OfflineDatasetSource.h>
 #include <mola_kernel/interfaces/RawDataSourceBase.h>
-#if __has_include(<mola_kernel/interfaces/TransformTreeSource.h>)
 #include <mola_kernel/interfaces/TransformTreeSource.h>
-/** Feature macro: mola_kernel provides mola::TransformTreeSource, so this
- *  dataset exposes its /tf tree to other MOLA modules. */
-#define MOLA_HAS_TRANSFORM_TREE_SOURCE 1
-#endif
 #include <mrpt/img/TCamera.h>
 #include <mrpt/obs/CSensoryFrame.h>
 #include <mrpt/poses/CPose3D.h>
@@ -63,11 +58,8 @@ namespace mola
  * \ingroup mola_input_rosbag1_grp */
 class Rosbag1Dataset : public RawDataSourceBase,
                        public OfflineDatasetSource,
-                       public Dataset_UI
-#if defined(MOLA_HAS_TRANSFORM_TREE_SOURCE)
-    ,
+                       public Dataset_UI,
                        public TransformTreeSource
-#endif
 {
   DEFINE_MRPT_OBJECT(Rosbag1Dataset, mola)
 
@@ -126,7 +118,6 @@ class Rosbag1Dataset : public RawDataSourceBase,
     auto lck       = mrpt::lockHelper(dataset_ui_mtx_);
     teleport_here_ = timestep;
   }
-#if defined(MOLA_KERNEL_DATASET_UI_HAS_TIME)
   std::optional<double> datasetUI_time() const override
   {
     auto lck = mrpt::lockHelper(dataset_ui_mtx_);
@@ -137,16 +128,13 @@ class Rosbag1Dataset : public RawDataSourceBase,
     auto lck = mrpt::lockHelper(dataset_ui_mtx_);
     return dataset_total_time_;
   }
-#endif
 
-#if defined(MOLA_HAS_TRANSFORM_TREE_SOURCE)
   // Virtual interface of TransformTreeSource (see docs in base class)
   std::optional<TransformTree> transform_tree(
       const std::string&                            root,
       const std::optional<mrpt::Clock::time_point>& timestamp = std::nullopt) const override;
 
   std::string transform_tree_default_root() const override { return base_link_frame_id_; }
-#endif
 
  protected:
   // See docs in base class
