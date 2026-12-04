@@ -3,6 +3,14 @@ Changelog for package mola_input_rosbag1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
+Forthcoming
+-----------
+* RGB-D cameras: a ``sensors`` entry of type ``CObservation3DRangeScan`` combines depth, optional intensity and camera_info topics into ``CObservation3DRangeScan`` observations (same keys as mola_input_rosbag2). Requires mrpt_libros_bridge >= 4.3.0; older versions still build, but such a sensor entry throws.
+* RGB-D cameras accept ROS 1 frame ids with a leading slash, and keep camera_info while fast-forwarding, so playback can start after the first camera_info of a bag.
+* New dependencies: mrpt_libros_bridge and sensor_msgs. The mrpt_libros_bridge CMake dependency is exported, so consumers can link without the workspace environment.
+* CI: drop the end-of-life Kilted leg.
+* Contributors: Jose Luis Blanco-Claraco
+
 0.6.1 (2026-12-02)
 ------------------
 * Read LZ4 chunks written by other bag writers (e.g. Python rosbags), which previously failed to decompress.
