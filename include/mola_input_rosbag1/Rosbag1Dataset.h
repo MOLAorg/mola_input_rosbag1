@@ -221,6 +221,10 @@ class Rosbag1Dataset : public RawDataSourceBase,
 
     /// Constant correction [s] added to this handler's observation timestamps.
     double timeOffset = 0;
+
+    /// Also run while fast-forwarding over entries (e.g. camera_info, which
+    /// later images need).
+    bool alsoWhenSkipping = false;
   };
 
   std::map<std::string, std::vector<TopicHandler>> lookup_;
@@ -300,6 +304,12 @@ class Rosbag1Dataset : public RawDataSourceBase,
       const std::optional<mrpt::img::TCamera>&   fixedCameraParams);
 
   Obs catchExceptions(const std::function<Obs()>& f);
+
+  /// RGB-D cameras: several topics (depth, intensity, camera_info) per sensor.
+  void installRgbdCallbacks(
+      const mrpt::containers::yaml& sensor, const std::string& sensorLabel,
+      const std::optional<mrpt::poses::CPose3D>& fixedSensorPose, double timeOffset,
+      const std::map<std::string, std::string>& topic2type);
 
   void autoUnloadOldEntries() const;
 
