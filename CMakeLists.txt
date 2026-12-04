@@ -57,6 +57,9 @@ mola_add_library(
   CMAKE_DEPENDENCIES
     mola_kernel
     mrpt_obs
+    # Linked privately, but exported so consumers can locate its shared library
+    # at link time without the workspace environment.
+    mrpt_libros_bridge
     #mrpt-ros1bridge  (internal to this package for now)
 )
 
