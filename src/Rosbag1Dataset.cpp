@@ -1957,7 +1957,7 @@ void Rosbag1Dataset::installRgbdCallbacks(
             topic2type.at(t) + "'.");
   }
 
-  auto a = std::make_shared<RgbdAssembler>(p, tfBuffer_, base_link_frame_id_);
+  auto a = std::make_shared<RgbdAssembler>(p, tfBuffer_, stripLeadingSlash(base_link_frame_id_));
 
   // Feeds one message, and reports the frames dropped so far, if that changes:
   const auto feed = [this, a, sensorLabel](const std::function<RgbdAssembler::Obs()>& f) -> Obs
