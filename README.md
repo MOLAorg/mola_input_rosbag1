@@ -117,6 +117,14 @@ The pose of each sensor in the robot body frame is looked up from the bag's
 | `ground_truth_topic` | no  | -          | Topic (`geometry_msgs/PoseStamped` or `nav_msgs/Odometry`) pre-scanned at start-up into a full trajectory, exposed via the `mola::OfflineDatasetSource` ground-truth API (`hasGroundTruthTrajectory()` / `getGroundTruthTrajectory()`), e.g. for `evo`-style evaluation. This is independent from (and can be combined with) listing the same topic under `sensors` for normal per-timestep publishing as a `CObservationRobotPose`/`CObservationOdometry`. |
 | `ground_truth_tum_file` | no | - | Ground-truth trajectory as a TUM text file (`t x y z qx qy qz qw`, `#` comments allowed), exposed through the same ground-truth API, e.g. to draw it in the GUI. Takes precedence over `ground_truth_topic`. |
 
+The parameters common to all MOLA data sources also apply, e.g. the opt-in
+LiDAR beam elevation correction (`lidar_beam_correction`,
+`lidar_beam_correction_file` or the environment variable
+`MOLA_BEAM_CORRECTION_YAML`), whose entries can be named after the topic of
+the point clouds or their `sensorLabel`. It needs a `mola_kernel` with that
+feature; see the
+[MOLA docs](https://docs.mola-slam.org/latest/supported-sensors.html).
+
 See `mola-cli-launchs/rosbag1_lidar.yaml` for a fully documented `sensors`
 example, and `mola-cli-launchs/rosbag1_botanicgarden.yaml` for an example
 combining multiple input bags with `ground_truth_topic`.

@@ -1832,6 +1832,10 @@ Rosbag1Dataset::SF::Ptr Rosbag1Dataset::to_mrpt(const rosbag::MessageInstance& r
         {
           o->timestamp += shift;
         }
+#if defined(MOLA_KERNEL_RDS_HAS_LIDAR_BEAM_CORRECTION)
+        // Here, so every way of reading the dataset gets corrected clouds:
+        applyLidarBeamCorrection(o, topic);
+#endif
         rets->insert(o);
       }
     }

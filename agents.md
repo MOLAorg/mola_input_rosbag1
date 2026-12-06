@@ -76,3 +76,4 @@ announced) and lyrical, and rosdistro for rolling (no synced binaries for its pl
 |---|---|---|---|---|---|
 | `__has_include(<mola_kernel/utils/simplemap_attach_observations.h>)` | `apps/mola-sm-attach-from-rosbag1.cpp` | mola_kernel | 3.5.0 | 2026-11-06 | no: jazzy (3.4.0), lyrical (3.3.0) |
 | `__has_include(<mrpt/ros2bridge/rgbd.h>)` (`MOLA_ROS2BRIDGE_HAS_RGBD`) | `src/Rosbag1Dataset.cpp` | mrpt_libros_bridge | 4.3.0 | 2026-12-03 | no: humble (4.2.0), jazzy (4.1.0), lyrical (4.0.0) |
+| `MOLA_KERNEL_RDS_HAS_LIDAR_BEAM_CORRECTION` | `src/Rosbag1Dataset.cpp` | mola_kernel | first release after 3.7.0 | 2026-12-06 | no: not released yet |
