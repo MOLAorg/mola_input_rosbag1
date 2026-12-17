@@ -14,7 +14,7 @@
     behaviors in ROS.
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url>http://ros.org/wiki/rostopic</url>
   <author>Ken Conley</author>

@@ -11,7 +11,7 @@
     Service types</a>.
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url>http://ros.org/wiki/rosmsg</url>
   <author>Ken Conley</author>

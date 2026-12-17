@@ -5,7 +5,7 @@
     Underlying data libraries for roscpp messages.
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url type="website">http://www.ros.org/wiki/roscpp_core</url>
   <author>Josh Faust</author>

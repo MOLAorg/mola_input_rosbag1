@@ -9,7 +9,7 @@
     applied to any ROS topic.
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url>http://ros.org/wiki/topic_tools</url>
   <author>Morgan Quigley</author>

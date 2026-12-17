@@ -5,7 +5,7 @@
     Tests for rosgraph which depend on rostest.
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url>http://ros.org/wiki/rosgraph</url>
   <author>Ken Conley</author>

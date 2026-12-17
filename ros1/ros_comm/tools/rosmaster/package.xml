@@ -5,7 +5,7 @@
     ROS <a href="http://ros.org/wiki/Master">Master</a> implementation.
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url>http://ros.org/wiki/rosmaster</url>
   <author>Ken Conley</author>

@@ -5,7 +5,7 @@
     Time and Duration implementations for C++ libraries, including roscpp.
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url>http://ros.org/wiki/rostime</url>
   <author>Josh Faust</author>

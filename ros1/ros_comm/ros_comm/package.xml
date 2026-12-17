@@ -5,7 +5,7 @@
     ROS communications-related packages, including core client libraries (roscpp, rospy) and graph introspection tools (rostopic, rosnode, rosservice, rosparam).
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url>http://www.ros.org/wiki/ros_comm</url>
   <author email="mquigley@cs.stanford.edu">Morgan Quigley</author>

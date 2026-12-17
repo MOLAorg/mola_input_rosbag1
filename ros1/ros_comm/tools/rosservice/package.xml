@@ -10,7 +10,7 @@
     experimental and is for internal-use only.
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url>http://ros.org/wiki/rosservice</url>
   <author>Ken Conley</author>

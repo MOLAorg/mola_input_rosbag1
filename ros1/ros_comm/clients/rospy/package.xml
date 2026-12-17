@@ -20,7 +20,7 @@
     built on top of rospy.
   </description>
   <maintainer email="dthomas@osrfoundation.org">Dirk Thomas</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
 
   <url>http://ros.org/wiki/rospy</url>
   <author>Ken Conley</author>

@@ -9,7 +9,8 @@
   </description>
 
   <maintainer email="bcharrow@seas.upenn.edu">Ben Charrow</maintainer>
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
+  <license>BSD-2-Clause</license>
   <author email="bcharrow@seas.upenn.edu">Ben Charrow</author>
 
   <buildtool_depend>catkin</buildtool_depend>
