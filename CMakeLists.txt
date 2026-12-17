@@ -44,9 +44,10 @@ set(LIB_PUBLIC_HDRS
 mola_add_library(
   TARGET ${PROJECT_NAME}
   SOURCES ${LIB_SRCS} ${LIB_PUBLIC_HDRS}
-  PRIVATE_LINK_LIBRARIES
+  PUBLIC_LINK_LIBRARIES
     mola::mola_kernel
     mrpt::mrpt_obs
+  PRIVATE_LINK_LIBRARIES
     mrpt::mrpt_maps
     mrpt_ros1bridge
     tf2::tf2
