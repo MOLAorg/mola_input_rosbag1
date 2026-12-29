@@ -3,8 +3,8 @@ Changelog for package mola_input_rosbag1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
-Forthcoming
------------
+0.8.0 (2026-12-29)
+------------------
 * Merge pull request `#28 <https://github.com/MOLAorg/mola_input_rosbag1/issues/28>`_ from MOLAorg/fix/ros1-bridge-integer-fields
   Update mrpt_ros_bridge: read intensities of integer types
 * Merge pull request `#27 <https://github.com/MOLAorg/mola_input_rosbag1/issues/27>`_ from MOLAorg/fix/update-ros1-bridge
