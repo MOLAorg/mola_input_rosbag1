@@ -3,6 +3,22 @@ Changelog for package mola_input_rosbag1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
+Forthcoming
+-----------
+* Merge pull request `#28 <https://github.com/MOLAorg/mola_input_rosbag1/issues/28>`_ from MOLAorg/fix/ros1-bridge-integer-fields
+  Update mrpt_ros_bridge: read intensities of integer types
+* Merge pull request `#27 <https://github.com/MOLAorg/mola_input_rosbag1/issues/27>`_ from MOLAorg/fix/update-ros1-bridge
+  Update mrpt_ros_bridge: append several PointCloud2 messages to a map
+* Merge pull request `#26 <https://github.com/MOLAorg/mola_input_rosbag1/issues/26>`_ from MOLAorg/perf/update-ros1-bridge
+  Update mrpt_ros_bridge: faster conversion of PointCloud2
+* Merge pull request `#25 <https://github.com/MOLAorg/mola_input_rosbag1/issues/25>`_ from MOLAorg/fix/exact-stamps
+  Exact conversion of ROS 1 time stamps
+* Merge pull request `#24 <https://github.com/MOLAorg/mola_input_rosbag1/issues/24>`_ from MOLAorg/fix/exported-dependencies
+  Link the libraries the public header uses PUBLIC
+* Merge pull request `#23 <https://github.com/MOLAorg/mola_input_rosbag1/issues/23>`_ from MOLAorg/feat/data-source-lidar-beam-correction
+  Apply the LiDAR beam correction of mola_kernel to all observations read
+* Contributors: Jose Luis Blanco-Claraco
+
 0.7.0 (2026-12-04)
 ------------------
 * RGB-D cameras: a ``sensors`` entry of type ``CObservation3DRangeScan`` combines depth, optional intensity and camera_info topics into ``CObservation3DRangeScan`` observations (same keys as mola_input_rosbag2). Requires mrpt_libros_bridge >= 4.3.0; older versions still build, but such a sensor entry throws.
